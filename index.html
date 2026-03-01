@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>DS&A GOD MODE</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IBM+Plex+Mono:ital,wght@0,400;0,600;1,400&family=Crimson+Pro:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f0e8;
+  --ink: #1a1208;
+  --red: #c0392b;
+  --gold: #c9820a;
+  --green: #1a6b3a;
+  --blue: #1a3a6b;
+  --panel: #ede8dc;
+  --border: #c8bfaa;
+  --muted: #7a6e5e;
+  --accent: #c0392b;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 13px;
+  line-height: 1.7;
+  min-height: 100vh;
+}
+
+/* Grain texture overlay */
+body::before {
+  content:'';
+  position:fixed; inset:0; pointer-events:none; z-index:9999;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.4;
+}
+
+/* HEADER */
+header {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 28px 32px 22px;
+  border-bottom: 4px solid var(--red);
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.logo {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 4rem;
+  letter-spacing: 0.04em;
+  line-height: 1;
+  color: var(--bg);
+}
+.logo span { color: var(--red); }
+
+.header-meta {
+  font-size: 11px;
+  color: rgba(245,240,232,0.5);
+  border-left: 2px solid var(--red);
+  padding-left: 16px;
+}
+.header-meta strong { color: var(--bg); display: block; margin-bottom: 4px; font-size: 12px; }
+
+/* NAV */
+nav {
+  background: var(--ink);
+  border-bottom: 2px solid var(--border);
+  display: flex;
+  overflow-x: auto;
+  padding: 0 24px;
+}
+nav a {
+  display: block;
+  padding: 12px 16px;
+  color: rgba(245,240,232,0.5);
+  text-decoration: none;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all 0.15s;
+}
+nav a:hover { color: var(--bg); }
+nav a.active { color: var(--red); border-color: var(--red); }
+
+/* LAYOUT */
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 40px 24px 100px;
+}
+
+.section { display: none; animation: appear 0.3s ease; }
+.section.active { display: block; }
+@keyframes appear { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* TYPOGRAPHY */
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 3.5rem;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+  line-height: 1;
+  margin-bottom: 4px;
+}
+.tagline {
+  font-family: 'Crimson Pro', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--muted);
+  margin-bottom: 32px;
+}
+
+h2 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 1.8rem;
+  letter-spacing: 0.06em;
+  color: var(--red);
+  margin: 48px 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+h2::before { content:''; display:block; width:24px; height:3px; background:var(--red); flex-shrink:0; }
+
+h3 {
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+p { color: var(--ink); margin-bottom: 14px; line-height: 1.8; }
+
+/* CARDS */
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 20px 24px;
+  margin-bottom: 16px;
+}
+.card-red { border-left: 4px solid var(--red); }
+.card-gold { border-left: 4px solid var(--gold); }
+.card-green { border-left: 4px solid var(--green); }
+.card-blue { border-left: 4px solid var(--blue); }
+
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+@media(max-width:700px) { .grid2,.grid3 { grid-template-columns: 1fr; } }
+
+/* DIAGRAMS */
+.diagram {
+  background: var(--ink);
+  color: var(--bg);
+  border-radius: 2px;
+  padding: 24px;
+  margin: 20px 0;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  overflow-x: auto;
+}
+.diagram .comment { color: rgba(245,240,232,0.35); font-style: italic; }
+.d-label { color: var(--red); font-weight: 600; font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 10px; }
+
+/* NODES / BOXES */
+.node-row { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin: 8px 0; }
+.nd {
+  background: rgba(245,240,232,0.08);
+  border: 1px solid rgba(245,240,232,0.2);
+  border-radius: 3px;
+  padding: 6px 12px;
+  color: var(--bg);
+  font-size: 12px;
+  min-width: 36px;
+  text-align: center;
+}
+.nd.red { background: rgba(192,57,43,0.3); border-color: var(--red); color: #ff8a7a; }
+.nd.gold { background: rgba(201,130,10,0.2); border-color: var(--gold); color: #f5c26b; }
+.nd.green { background: rgba(26,107,58,0.3); border-color: #2ecc71; color: #7ef5a0; }
+.nd.blue { background: rgba(26,58,107,0.3); border-color: #4a90e2; color: #89bff5; }
+.arr { color: rgba(245,240,232,0.4); font-size: 14px; }
+
+/* COMPLEXITY TABLE */
+.ctable { width:100%; border-collapse:collapse; margin:16px 0; }
+.ctable th { background:var(--ink); color:var(--bg); padding:10px 14px; text-align:left; font-size:10px; letter-spacing:0.1em; text-transform:uppercase; }
+.ctable td { padding:10px 14px; border-bottom:1px solid var(--border); font-size:12px; }
+.ctable tr:nth-child(even) td { background:rgba(0,0,0,0.03); }
+.o-n { color:var(--green); font-weight:600; }
+.o-nlogn { color:var(--gold); font-weight:600; }
+.o-n2 { color:var(--red); font-weight:600; }
+.o-exp { color:#8b0000; font-weight:600; }
+.o-1 { color:var(--blue); font-weight:600; }
+
+/* PATTERN BADGES */
+.badge {
+  display:inline-block; padding:3px 10px; border-radius:2px; font-size:10px;
+  letter-spacing:0.08em; margin:2px; font-weight:600;
+}
+.b-red { background:rgba(192,57,43,0.12); color:var(--red); border:1px solid rgba(192,57,43,0.3); }
+.b-gold { background:rgba(201,130,10,0.1); color:var(--gold); border:1px solid rgba(201,130,10,0.3); }
+.b-green { background:rgba(26,107,58,0.1); color:var(--green); border:1px solid rgba(26,107,58,0.3); }
+.b-blue { background:rgba(26,58,107,0.1); color:var(--blue); border:1px solid rgba(26,58,107,0.3); }
+
+/* CODE BLOCKS */
+.code-tabs { margin: 16px 0; }
+.tab-bar { display:flex; gap:2px; flex-wrap:wrap; }
+.tab-btn {
+  padding:6px 14px; font-size:10px; letter-spacing:0.08em; text-transform:uppercase;
+  background:var(--panel); border:1px solid var(--border); cursor:pointer;
+  font-family:'IBM Plex Mono',monospace; border-bottom:none; border-radius:2px 2px 0 0;
+  color:var(--muted); transition:all 0.15s;
+}
+.tab-btn.active { background:var(--ink); color:var(--bg); border-color:var(--ink); }
+.code-content { display:none; }
+.code-content.active { display:block; }
+pre {
+  background:var(--ink); color:#e8e0d0; padding:20px 24px; overflow-x:auto;
+  font-family:'IBM Plex Mono',monospace; font-size:12px; line-height:1.8;
+  border-radius:0 2px 2px 2px;
+}
+.kw { color:#ff8a7a; } /* keyword */
+.fn { color:#f5c26b; } /* function */
+.cm { color:rgba(245,240,232,0.35); font-style:italic; } /* comment */
+.st { color:#7ef5a0; } /* string */
+.nm { color:#89bff5; } /* number */
+.tp { color:#d0a8ff; } /* type */
+
+/* CALLOUTS */
+.callout {
+  padding:14px 18px; border-radius:2px; margin:16px 0; font-size:12px;
+  border-left:4px solid;
+}
+.callout-red { border-color:var(--red); background:rgba(192,57,43,0.06); }
+.callout-gold { border-color:var(--gold); background:rgba(201,130,10,0.06); }
+.callout-green { border-color:var(--green); background:rgba(26,107,58,0.06); }
+.callout-blue { border-color:var(--blue); background:rgba(26,58,107,0.06); }
+
+/* STEP */
+.steps { counter-reset:step; }
+.step {
+  counter-increment:step; display:flex; gap:16px; margin-bottom:16px; align-items:flex-start;
+}
+.step::before {
+  content:counter(step); display:flex; align-items:center; justify-content:center;
+  width:28px; height:28px; background:var(--red); color:var(--bg); font-weight:700;
+  font-size:13px; flex-shrink:0; border-radius:2px;
+}
+.step-body { padding-top:4px; }
+
+/* PATTERN CARD — clickable*/
+.pattern-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:12px; margin:16px 0; }
+.pattern-card {
+  background:var(--panel); border:1px solid var(--border); padding:16px;
+  cursor:pointer; transition:all 0.2s; border-radius:2px;
+}
+.pattern-card:hover { border-color:var(--red); transform:translateY(-2px); box-shadow:0 4px 16px rgba(0,0,0,0.1); }
+.pattern-card .icon { font-size:24px; margin-bottom:8px; }
+.pattern-card .name { font-size:11px; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--ink); }
+.pattern-card .diff { font-size:10px; color:var(--muted); margin-top:2px; }
+
+/* CHEATSHEET */
+.cheat-box {
+  background:var(--ink); color:var(--bg); padding:18px 22px; border-radius:2px;
+  margin-bottom:12px; font-size:11px;
+}
+.cheat-title { color:var(--red); font-weight:700; font-size:12px; margin-bottom:8px; letter-spacing:0.06em; }
+.cheat-row { display:flex; justify-content:space-between; padding:4px 0; border-bottom:1px solid rgba(255,255,255,0.06); }
+.cheat-row:last-child { border-bottom:none; }
+.cheat-key { color:var(--gold); }
+.cheat-val { color:rgba(245,240,232,0.6); font-style:italic; }
+
+/* Brain map / mindmap-ish */
+.mindmap { display:flex; flex-direction:column; gap:8px; }
+.mm-topic { display:flex; align-items:center; gap:8px; padding:10px 16px; background:var(--ink); color:var(--bg); border-radius:2px; border-left:3px solid var(--red); font-weight:600; }
+.mm-sub { display:grid; grid-template-columns: repeat(auto-fill, minmax(160px,1fr)); gap:6px; margin-left:20px; }
+.mm-item { background:var(--panel); border:1px solid var(--border); padding:8px 12px; font-size:11px; border-radius:2px; }
+
+/* COMPLEXITY BAR */
+.cbar { display:flex; align-items:center; gap:10px; margin:6px 0; font-size:11px; }
+.cbar-label { width:80px; flex-shrink:0; color:var(--muted); }
+.cbar-track { flex:1; background:rgba(0,0,0,0.08); border-radius:2px; height:10px; overflow:hidden; }
+.cbar-fill { height:100%; border-radius:2px; }
+.cbar-val { width:60px; font-weight:600; }
+
+hr { border:none; border-top:1px solid var(--border); margin:32px 0; }
+
+/* Animated pointer */
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.cursor { display:inline-block; width:2px; height:14px; background:var(--red); vertical-align:middle; animation:blink 1s infinite; margin-left:2px; }
+
+.scroll-indicator {
+  position:fixed; bottom:20px; right:20px;
+  background:var(--ink); color:var(--bg); padding:8px 14px;
+  font-size:10px; border-radius:2px; letter-spacing:0.08em;
+  border-left:3px solid var(--red); z-index:100;
+  font-family:'IBM Plex Mono',monospace;
+}
+
+code {
+  background:rgba(192,57,43,0.1); color:var(--red); padding:1px 5px; border-radius:2px; font-size:11px;
+}
+
+.tag-problems { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <div class="logo">DS&A <span>GOD</span>MODE</div>
+  </div>
+  <div class="header-meta">
+    <strong>Data Structures & Algorithms — Zero to Elite</strong>
+    For LeetCode · Competitive Programming · System Design<br>
+    Languages: Go · Python · TypeScript · C#
+  </div>
+</header>
+
+<nav>
+  <a class="active" onclick="show('overview')">Overview</a>
+  <a onclick="show('complexity')">Complexity</a>
+  <a onclick="show('arrays')">Arrays & Strings</a>
+  <a onclick="show('linked')">Linked Lists</a>
+  <a onclick="show('trees')">Trees & Graphs</a>
+  <a onclick="show('dp')">Dynamic Programming</a>
+  <a onclick="show('patterns')">Problem Patterns</a>
+  <a onclick="show('mindset')">Problem Solving</a>
+</nav>
+
+<div class="container">
+
+<!-- ═══════ OVERVIEW ═══════ -->
+<div class="section active" id="overview">
+  <h1>YOUR ROADMAP<span class="cursor"></span></h1>
+  <p class="tagline">From beginner to LeetCode assassin — one concept at a time.</p>
+
+  <p>DS&A is the language of interviews and competitive programming. You're not memorising solutions — you're building <strong>pattern recognition</strong>. Every problem is a disguised variant of ~20 core patterns. Your job is to see through the disguise.</p>
+
+  <h2>The Learning Stack</h2>
+  <div class="mindmap">
+    <div class="mm-topic">🏗️ FOUNDATIONS — Learn these first</div>
+    <div class="mm-sub">
+      <div class="mm-item">📦 Arrays & Strings</div>
+      <div class="mm-item">🗺️ Hash Maps & Sets</div>
+      <div class="mm-item">📚 Stacks & Queues</div>
+      <div class="mm-item">⏱️ Big-O Complexity</div>
+    </div>
+    <div class="mm-topic">🌿 INTERMEDIATE — Unlock after foundations</div>
+    <div class="mm-sub">
+      <div class="mm-item">🔗 Linked Lists</div>
+      <div class="mm-item">🌳 Trees & BSTs</div>
+      <div class="mm-item">🔄 Recursion & Backtracking</div>
+      <div class="mm-item">🔎 Binary Search</div>
+      <div class="mm-item">📊 Sorting Algorithms</div>
+      <div class="mm-item">🪟 Sliding Window</div>
+    </div>
+    <div class="mm-topic">⚔️ ADVANCED — The elite tier</div>
+    <div class="mm-sub">
+      <div class="mm-item">🧠 Dynamic Programming</div>
+      <div class="mm-item">🌐 Graphs (BFS/DFS)</div>
+      <div class="mm-item">🔺 Heaps & Priority Queues</div>
+      <div class="mm-item">🌲 Tries</div>
+      <div class="mm-item">⚡ Segment Trees</div>
+      <div class="mm-item">🎯 Greedy Algorithms</div>
+    </div>
+  </div>
+
+  <h2>The 20 Core Patterns</h2>
+  <p>Every LeetCode problem fits into one of these. Master the patterns, not individual problems.</p>
+  <div class="pattern-grid">
+    <div class="pattern-card"><div class="icon">🪟</div><div class="name">Sliding Window</div><div class="diff">Easy–Medium</div></div>
+    <div class="pattern-card"><div class="icon">👉👈</div><div class="name">Two Pointers</div><div class="diff">Easy–Medium</div></div>
+    <div class="pattern-card"><div class="icon">🔎</div><div class="name">Binary Search</div><div class="diff">Medium</div></div>
+    <div class="pattern-card"><div class="icon">🗺️</div><div class="name">Hash Map/Set</div><div class="diff">Easy–Medium</div></div>
+    <div class="pattern-card"><div class="icon">📚</div><div class="name">Stack/Queue</div><div class="diff">Easy–Medium</div></div>
+    <div class="pattern-card"><div class="icon">🌳</div><div class="name">Tree DFS/BFS</div><div class="diff">Medium</div></div>
+    <div class="pattern-card"><div class="icon">🔗</div><div class="name">Fast & Slow Ptr</div><div class="diff">Medium</div></div>
+    <div class="pattern-card"><div class="icon">🔀</div><div class="name">Merge Intervals</div><div class="diff">Medium</div></div>
+    <div class="pattern-card"><div class="icon">⬅️</div><div class="name">Backtracking</div><div class="diff">Medium–Hard</div></div>
+    <div class="pattern-card"><div class="icon">🧠</div><div class="name">Dynamic Programming</div><div class="diff">Hard</div></div>
+    <div class="pattern-card"><div class="icon">🎯</div><div class="name">Greedy</div><div class="diff">Medium–Hard</div></div>
+    <div class="pattern-card"><div class="icon">🌐</div><div class="name">Graph Traversal</div><div class="diff">Medium–Hard</div></div>
+    <div class="pattern-card"><div class="icon">🔺</div><div class="name">Heap / Top-K</div><div class="diff">Medium–Hard</div></div>
+    <div class="pattern-card"><div class="icon">🔢</div><div class="name">Prefix Sum</div><div class="diff">Easy–Medium</div></div>
+    <div class="pattern-card"><div class="icon">🔄</div><div class="name">Cyclic Sort</div><div class="diff">Medium</div></div>
+    <div class="pattern-card"><div class="icon">🧩</div><div class="name">Union-Find</div><div class="diff">Medium–Hard</div></div>
+    <div class="pattern-card"><div class="icon">🌲</div><div class="name">Trie</div><div class="diff">Medium–Hard</div></div>
+    <div class="pattern-card"><div class="icon">✂️</div><div class="name">Divide & Conquer</div><div class="diff">Hard</div></div>
+    <div class="pattern-card"><div class="icon">📐</div><div class="name">Monotonic Stack</div><div class="diff">Hard</div></div>
+    <div class="pattern-card"><div class="icon">🎮</div><div class="name">Bit Manipulation</div><div class="diff">Medium</div></div>
+  </div>
+
+  <div class="callout callout-gold">
+    <strong>⚡ The Secret:</strong> Don't grind 500 random problems. Grind <em>pattern by pattern</em>. Do 5–10 problems per pattern until you can identify it within 30 seconds of reading the question.
+  </div>
+
+  <h2>Your Study Order</h2>
+  <div class="steps">
+    <div class="step"><div class="step-body"><strong>Big-O Complexity</strong> — Without this, you can't evaluate your solution. 1 week.</div></div>
+    <div class="step"><div class="step-body"><strong>Arrays, Strings, Hash Maps</strong> — Foundation of 70% of problems. 2 weeks.</div></div>
+    <div class="step"><div class="step-body"><strong>Two Pointers + Sliding Window</strong> — First "aha" moment of pattern recognition. 1 week.</div></div>
+    <div class="step"><div class="step-body"><strong>Stacks, Queues, Linked Lists</strong> — Data manipulation fundamentals. 1 week.</div></div>
+    <div class="step"><div class="step-body"><strong>Trees + Binary Search</strong> — Unlock recursion thinking. 2 weeks.</div></div>
+    <div class="step"><div class="step-body"><strong>Graphs (BFS/DFS)</strong> — Trees are graphs. This extends naturally. 2 weeks.</div></div>
+    <div class="step"><div class="step-body"><strong>Dynamic Programming</strong> — The hardest. Save for last. 3+ weeks.</div></div>
+  </div>
+</div>
+
+<!-- ═══════ COMPLEXITY ═══════ -->
+<div class="section" id="complexity">
+  <h1>BIG-O COMPLEXITY</h1>
+  <p class="tagline">How fast is fast enough? Measure before you write a line.</p>
+
+  <p>Big-O tells you how your algorithm's time or space grows as input <code>n</code> grows. This is how you decide if your solution will pass or TLE (Time Limit Exceeded).</p>
+
+  <h2>The Complexity Hierarchy</h2>
+  <div class="diagram">
+    <div class="d-label">Fastest → Slowest (all at n=1,000,000)</div>
+    <div style="margin-top:12px;">
+      <div class="cbar"><div class="cbar-label">O(1)</div><div class="cbar-track"><div class="cbar-fill" style="width:2%;background:#1a6b3a;"></div></div><div class="cbar-val o-1">O(1)</div></div>
+      <div class="cbar"><div class="cbar-label">O(log n)</div><div class="cbar-track"><div class="cbar-fill" style="width:5%;background:#2e8b57;"></div></div><div class="cbar-val o-1">O(log n)</div></div>
+      <div class="cbar"><div class="cbar-label">O(n)</div><div class="cbar-track"><div class="cbar-fill" style="width:18%;background:#c9820a;"></div></div><div class="cbar-val o-nlogn">O(n)</div></div>
+      <div class="cbar"><div class="cbar-label">O(n log n)</div><div class="cbar-track"><div class="cbar-fill" style="width:30%;background:#d4700a;"></div></div><div class="cbar-val o-nlogn">O(n log n)</div></div>
+      <div class="cbar"><div class="cbar-label">O(n²)</div><div class="cbar-track"><div class="cbar-fill" style="width:55%;background:#c0392b;"></div></div><div class="cbar-val o-n2">O(n²) ⚠️</div></div>
+      <div class="cbar"><div class="cbar-label">O(2ⁿ)</div><div class="cbar-track"><div class="cbar-fill" style="width:90%;background:#8b0000;"></div></div><div class="cbar-val o-exp">O(2ⁿ) 💀</div></div>
+      <div class="cbar"><div class="cbar-label">O(n!)</div><div class="cbar-track"><div class="cbar-fill" style="width:100%;background:#5a0000;"></div></div><div class="cbar-val o-exp">O(n!) ☠️</div></div>
+    </div>
+  </div>
+
+  <h2>LeetCode Time Limits — What Passes?</h2>
+  <table class="ctable">
+    <tr><th>n (input size)</th><th>Max acceptable complexity</th><th>Example</th></tr>
+    <tr><td>n ≤ 10</td><td class="o-exp">O(n!), O(2ⁿ)</td><td>All permutations, brute force</td></tr>
+    <tr><td>n ≤ 20–25</td><td class="o-exp">O(2ⁿ)</td><td>Bitmask DP, subset problems</td></tr>
+    <tr><td>n ≤ 100</td><td class="o-n2">O(n³)</td><td>3-nested loops</td></tr>
+    <tr><td>n ≤ 1,000</td><td class="o-n2">O(n²)</td><td>2-nested loops, naive DP</td></tr>
+    <tr><td>n ≤ 100,000</td><td class="o-nlogn">O(n log n)</td><td>Sorting, merge sort DP</td></tr>
+    <tr><td>n ≤ 1,000,000</td><td class="o-n">O(n)</td><td>Single pass, sliding window</td></tr>
+    <tr><td>n ≤ 10⁹</td><td class="o-1">O(log n) or O(1)</td><td>Binary search, math formula</td></tr>
+  </table>
+
+  <div class="callout callout-red">
+    <strong>🚨 TLE Checker:</strong> Assume ~10⁸ operations/second in Python (slower), ~10⁹ in Go/C#/TS. If n=100,000 and your solution is O(n²) = 10¹⁰ ops → TLE. You need O(n log n) or better.
+  </div>
+
+  <h2>How to Calculate Big-O</h2>
+  <div class="grid2">
+    <div class="card card-gold">
+      <h3>Drop Constants</h3>
+      <p style="font-size:12px;">O(2n) → O(n). O(100) → O(1). Constants don't matter asymptotically.</p>
+    </div>
+    <div class="card card-gold">
+      <h3>Drop Lower Terms</h3>
+      <p style="font-size:12px;">O(n² + n) → O(n²). The dominant term wins.</p>
+    </div>
+    <div class="card card-green">
+      <h3>Loops multiply</h3>
+      <p style="font-size:12px;">Nested loop = multiply their complexities. Loop inside loop of n → O(n²).</p>
+    </div>
+    <div class="card card-green">
+      <h3>Sequential = add</h3>
+      <p style="font-size:12px;">Two separate loops: O(n) + O(n) = O(n). (Drop lower → still O(n)).</p>
+    </div>
+  </div>
+
+  <h2>Common Data Structure Operations</h2>
+  <table class="ctable">
+    <tr><th>Structure</th><th>Access</th><th>Search</th><th>Insert</th><th>Delete</th></tr>
+    <tr><td>Array</td><td class="o-1">O(1)</td><td class="o-n">O(n)</td><td class="o-n">O(n)</td><td class="o-n">O(n)</td></tr>
+    <tr><td>Hash Map</td><td class="o-1">O(1) avg</td><td class="o-1">O(1) avg</td><td class="o-1">O(1) avg</td><td class="o-1">O(1) avg</td></tr>
+    <tr><td>Linked List</td><td class="o-n">O(n)</td><td class="o-n">O(n)</td><td class="o-1">O(1) at head</td><td class="o-1">O(1) with ref</td></tr>
+    <tr><td>BST (balanced)</td><td class="o-nlogn">O(log n)</td><td class="o-nlogn">O(log n)</td><td class="o-nlogn">O(log n)</td><td class="o-nlogn">O(log n)</td></tr>
+    <tr><td>Heap</td><td class="o-1">O(1) peek</td><td class="o-n">O(n)</td><td class="o-nlogn">O(log n)</td><td class="o-nlogn">O(log n)</td></tr>
+    <tr><td>Stack/Queue</td><td class="o-n">O(n)</td><td class="o-n">O(n)</td><td class="o-1">O(1)</td><td class="o-1">O(1)</td></tr>
+  </table>
+
+  <h2>Space Complexity</h2>
+  <div class="card card-blue">
+    <p style="font-size:12px;">Space complexity = how much <em>extra</em> memory your algorithm uses (not counting input).</p>
+    <div class="grid2" style="margin-top:12px;">
+      <div>
+        <div style="margin-bottom:8px;"><span class="badge b-green">O(1)</span> — No extra data structures. In-place swap, counters.</div>
+        <div style="margin-bottom:8px;"><span class="badge b-gold">O(n)</span> — One extra array/hashmap of input size.</div>
+      </div>
+      <div>
+        <div style="margin-bottom:8px;"><span class="badge b-gold">O(n)</span> — Recursion stack of depth n (linked list DFS).</div>
+        <div style="margin-bottom:8px;"><span class="badge b-red">O(n²)</span> — 2D DP table or adjacency matrix.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ ARRAYS ═══════ -->
+<div class="section" id="arrays">
+  <h1>ARRAYS & STRINGS</h1>
+  <p class="tagline">The bread and butter — ~40% of all LeetCode problems touch these.</p>
+
+  <h2>Core Array Patterns</h2>
+
+  <div class="card card-red">
+    <h3>Pattern 1: Two Pointers</h3>
+    <p style="font-size:12px;">Use two indices moving toward each other or in the same direction. Converts O(n²) brute force to O(n).</p>
+    <div class="diagram">
+      <div class="d-label">Example: Two Sum II (sorted array)</div>
+      <div class="node-row">
+        <div class="nd red">1</div><div class="nd">3</div><div class="nd">5</div><div class="nd">7</div><div class="nd red">9</div>
+      </div>
+      <div class="node-row">
+        <div class="nd green">L→</div><div style="flex:1"></div><div class="nd green">←R</div>
+      </div>
+      <div style="color:rgba(245,240,232,0.5);font-size:11px;margin-top:8px;">
+        L+R &lt; target: move L right<br>
+        L+R &gt; target: move R left<br>
+        L+R = target: ✓ found!
+      </div>
+    </div>
+    <div class="tag-problems">
+      <span class="badge b-green">Two Sum II</span>
+      <span class="badge b-green">Valid Palindrome</span>
+      <span class="badge b-gold">3Sum</span>
+      <span class="badge b-gold">Container With Most Water</span>
+      <span class="badge b-red">Trapping Rain Water</span>
+    </div>
+  </div>
+
+  <div class="card card-gold">
+    <h3>Pattern 2: Sliding Window</h3>
+    <p style="font-size:12px;">A subarray/substring of dynamic or fixed size slides across the array. Avoid recomputing from scratch each time.</p>
+    <div class="diagram">
+      <div class="d-label">Sliding window of size k=3 finding max sum</div>
+      <div class="node-row">
+        <div class="nd green">2</div><div class="nd green">1</div><div class="nd green">5</div><div class="nd">1</div><div class="nd">3</div><div class="nd">2</div>
+        <div class="arr">← window</div>
+      </div>
+      <div style="color:rgba(245,240,232,0.5);font-size:11px;margin-top:6px;">sum=8. Slide: subtract arr[0], add arr[3]</div>
+      <div class="node-row" style="margin-top:6px;">
+        <div class="nd">2</div><div class="nd gold">1</div><div class="nd gold">5</div><div class="nd gold">1</div><div class="nd">3</div><div class="nd">2</div>
+      </div>
+      <div style="color:rgba(245,240,232,0.5);font-size:11px;margin-top:6px;">sum=7. Keep going. O(n) total, not O(n*k).</div>
+    </div>
+    <div class="tag-problems">
+      <span class="badge b-green">Max Sum Subarray of Size K</span>
+      <span class="badge b-gold">Longest Substring Without Repeating</span>
+      <span class="badge b-gold">Minimum Window Substring</span>
+      <span class="badge b-red">Sliding Window Maximum</span>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <h3>Pattern 3: Prefix Sum</h3>
+    <p style="font-size:12px;">Precompute cumulative sums. Then any range sum [i,j] = prefix[j] - prefix[i-1] in O(1).</p>
+    <div class="diagram">
+      <div class="d-label">Array → Prefix Sum Array</div>
+      <div class="node-row">
+        <div style="color:rgba(245,240,232,0.4);font-size:10px;margin-right:8px;">arr:</div>
+        <div class="nd">1</div><div class="nd">2</div><div class="nd">3</div><div class="nd">4</div><div class="nd">5</div>
+      </div>
+      <div class="node-row">
+        <div style="color:rgba(245,240,232,0.4);font-size:10px;margin-right:8px;">pre:</div>
+        <div class="nd green">1</div><div class="nd green">3</div><div class="nd green">6</div><div class="nd green">10</div><div class="nd green">15</div>
+      </div>
+      <div style="color:rgba(245,240,232,0.5);font-size:11px;margin-top:8px;">
+        Sum of [1..3] = pre[3] - pre[0] = 6 - 1 = 5. O(1) query!
+      </div>
+    </div>
+    <div class="tag-problems">
+      <span class="badge b-green">Range Sum Query</span>
+      <span class="badge b-gold">Subarray Sum Equals K</span>
+      <span class="badge b-red">Number of Ways to Split Array</span>
+    </div>
+  </div>
+
+  <h2>Hash Map / Set — The Swiss Army Knife</h2>
+  <p>If you're doing O(n²) search, ask: can a HashMap eliminate the inner loop?</p>
+  <div class="diagram">
+    <div class="d-label">Two Sum pattern — HashMap trades space for speed</div>
+    <div style="font-size:12px;color:rgba(245,240,232,0.8);">
+      For each num, check if (target - num) exists in map.<br>
+      If not, store num → index in map.<br>
+      O(n) time, O(n) space. No sorting needed.
+    </div>
+    <div class="node-row" style="margin-top:12px;">
+      <div class="nd">num=2</div><div class="arr">→</div>
+      <div style="font-size:11px;color:rgba(245,240,232,0.5);">need 7? not in map → store {2:0}</div>
+    </div>
+    <div class="node-row">
+      <div class="nd">num=7</div><div class="arr">→</div>
+      <div style="font-size:11px;color:rgba(245,240,232,0.5);">need 2? YES in map! → return [0, 1] ✓</div>
+    </div>
+  </div>
+
+  <h2>String-Specific Tricks</h2>
+  <div class="grid2">
+    <div class="card card-blue">
+      <h3>Frequency Counting</h3>
+      <p style="font-size:12px;">Anagram detection, character counting. Use a 26-int array or hashmap. Count chars in s1, subtract for s2. Anagram if all zeros.</p>
+    </div>
+    <div class="card card-blue">
+      <h3>Two-Pointer on Strings</h3>
+      <p style="font-size:12px;">Palindrome check: L from start, R from end, compare and move inward. O(n) time, O(1) space.</p>
+    </div>
+  </div>
+
+  <h2>Code: Sliding Window (all 4 languages)</h2>
+  <div class="code-tabs">
+    <div class="tab-bar">
+      <div class="tab-btn active" onclick="switchTab(this,'sw')">Python</div>
+      <div class="tab-btn" onclick="switchTab(this,'sw-go')">Go</div>
+      <div class="tab-btn" onclick="switchTab(this,'sw-ts')">TypeScript</div>
+      <div class="tab-btn" onclick="switchTab(this,'sw-cs')">C#</div>
+    </div>
+    <div id="sw" class="code-content active"><pre><span class="cm"># Longest substring without repeating characters</span>
+<span class="kw">def</span> <span class="fn">lengthOfLongestSubstring</span>(s: <span class="tp">str</span>) -> <span class="tp">int</span>:
+    seen = {}
+    left = <span class="nm">0</span>
+    best = <span class="nm">0</span>
+    <span class="kw">for</span> right, ch <span class="kw">in</span> enumerate(s):
+        <span class="kw">if</span> ch <span class="kw">in</span> seen <span class="kw">and</span> seen[ch] >= left:
+            left = seen[ch] + <span class="nm">1</span>  <span class="cm"># shrink window</span>
+        seen[ch] = right
+        best = max(best, right - left + <span class="nm">1</span>)
+    <span class="kw">return</span> best</pre></div>
+    <div id="sw-go" class="code-content"><pre><span class="cm">// Longest substring without repeating characters</span>
+<span class="kw">func</span> <span class="fn">lengthOfLongestSubstring</span>(s <span class="tp">string</span>) <span class="tp">int</span> {
+    seen := <span class="kw">make</span>(<span class="kw">map</span>[<span class="tp">byte</span>]<span class="tp">int</span>)
+    left, best := <span class="nm">0</span>, <span class="nm">0</span>
+    <span class="kw">for</span> right := <span class="nm">0</span>; right < <span class="kw">len</span>(s); right++ {
+        ch := s[right]
+        <span class="kw">if</span> idx, ok := seen[ch]; ok && idx >= left {
+            left = idx + <span class="nm">1</span>
+        }
+        seen[ch] = right
+        <span class="kw">if</span> right - left + <span class="nm">1</span> > best {
+            best = right - left + <span class="nm">1</span>
+        }
+    }
+    <span class="kw">return</span> best
+}</pre></div>
+    <div id="sw-ts" class="code-content"><pre><span class="cm">// Longest substring without repeating characters</span>
+<span class="kw">function</span> <span class="fn">lengthOfLongestSubstring</span>(s: <span class="tp">string</span>): <span class="tp">number</span> {
+    <span class="kw">const</span> seen = <span class="kw">new</span> <span class="fn">Map</span>&lt;<span class="tp">string</span>, <span class="tp">number</span>&gt;();
+    <span class="kw">let</span> left = <span class="nm">0</span>, best = <span class="nm">0</span>;
+    <span class="kw">for</span> (<span class="kw">let</span> right = <span class="nm">0</span>; right < s.length; right++) {
+        <span class="kw">const</span> ch = s[right];
+        <span class="kw">const</span> idx = seen.get(ch);
+        <span class="kw">if</span> (idx !== <span class="kw">undefined</span> && idx >= left) left = idx + <span class="nm">1</span>;
+        seen.set(ch, right);
+        best = Math.max(best, right - left + <span class="nm">1</span>);
+    }
+    <span class="kw">return</span> best;
+}</pre></div>
+    <div id="sw-cs" class="code-content"><pre><span class="cm">// Longest substring without repeating characters</span>
+<span class="kw">public int</span> <span class="fn">LengthOfLongestSubstring</span>(<span class="tp">string</span> s) {
+    <span class="kw">var</span> seen = <span class="kw">new</span> <span class="fn">Dictionary</span>&lt;<span class="tp">char</span>, <span class="tp">int</span>&gt;();
+    <span class="kw">int</span> left = <span class="nm">0</span>, best = <span class="nm">0</span>;
+    <span class="kw">for</span> (<span class="kw">int</span> right = <span class="nm">0</span>; right < s.Length; right++) {
+        <span class="kw">char</span> ch = s[right];
+        <span class="kw">if</span> (seen.TryGetValue(ch, <span class="kw">out int</span> idx) && idx >= left)
+            left = idx + <span class="nm">1</span>;
+        seen[ch] = right;
+        best = Math.Max(best, right - left + <span class="nm">1</span>);
+    }
+    <span class="kw">return</span> best;
+}</pre></div>
+  </div>
+</div>
+
+<!-- ═══════ LINKED LISTS ═══════ -->
+<div class="section" id="linked">
+  <h1>LINKED LISTS</h1>
+  <p class="tagline">Pointers, not indexes — rewire your thinking.</p>
+
+  <h2>The Structure</h2>
+  <div class="diagram">
+    <div class="d-label">Singly Linked List</div>
+    <div class="node-row">
+      <div class="nd">HEAD</div><div class="arr">→</div>
+      <div class="nd green">1 |•</div><div class="arr">→</div>
+      <div class="nd green">2 |•</div><div class="arr">→</div>
+      <div class="nd green">3 |•</div><div class="arr">→</div>
+      <div class="nd gold">4 |•</div><div class="arr">→</div>
+      <div class="nd red">nil</div>
+    </div>
+    <div style="color:rgba(245,240,232,0.4);font-size:11px;margin-top:10px;">
+      Each node: { val, next }. Access node k = O(n). No random access!
+    </div>
+    <div class="d-label" style="margin-top:16px;">Doubly Linked List</div>
+    <div class="node-row">
+      <div class="nd red">nil</div><div class="arr">↔</div>
+      <div class="nd green">•|1|•</div><div class="arr">↔</div>
+      <div class="nd green">•|2|•</div><div class="arr">↔</div>
+      <div class="nd green">•|3|•</div><div class="arr">↔</div>
+      <div class="nd red">nil</div>
+    </div>
+  </div>
+
+  <h2>Key Patterns</h2>
+
+  <div class="card card-red">
+    <h3>Fast & Slow Pointers (Floyd's Algorithm)</h3>
+    <p style="font-size:12px;">Two pointers at different speeds. Fast moves 2x, Slow moves 1x. When fast reaches end, slow is at midpoint. If they meet → cycle detected.</p>
+    <div class="diagram">
+      <div class="d-label">Cycle detection — if fast==slow, cycle exists</div>
+      <div class="node-row">
+        <div class="nd">1</div><div class="arr">→</div>
+        <div class="nd green">2</div><div class="arr">→</div>
+        <div class="nd gold">3</div><div class="arr">→</div>
+        <div class="nd">4</div><div class="arr">→</div>
+        <div class="nd">5</div>
+        <div style="font-size:20px;color:var(--red);margin-left:4px;">↩ (back to 3)</div>
+      </div>
+      <div class="node-row" style="margin-top:8px;">
+        <div style="font-size:11px;color:rgba(245,240,232,0.6);">Slow 🐢:</div>
+        <div class="nd green" style="margin-left:8px;">1→2→3→4→5→3→4...</div>
+      </div>
+      <div class="node-row">
+        <div style="font-size:11px;color:rgba(245,240,232,0.6);">Fast 🐇:</div>
+        <div class="nd gold" style="margin-left:8px;">1→3→5→4→3→5...</div>
+      </div>
+      <div style="color:#7ef5a0;font-size:11px;margin-top:8px;">They meet → cycle confirmed! O(n) time, O(1) space.</div>
+    </div>
+    <div class="tag-problems">
+      <span class="badge b-green">Linked List Cycle</span>
+      <span class="badge b-gold">Middle of Linked List</span>
+      <span class="badge b-gold">Find Duplicate Number</span>
+      <span class="badge b-red">Linked List Cycle II</span>
+    </div>
+  </div>
+
+  <div class="card card-gold">
+    <h3>Reverse a Linked List</h3>
+    <p style="font-size:12px;">The most fundamental linked list operation. Use 3 pointers: prev, curr, next.</p>
+    <div class="diagram">
+      <div class="node-row">
+        <div class="nd red">nil</div><div class="arr">←</div>
+        <div class="nd gold">1</div><div class="arr">←</div>
+        <div class="nd gold">2</div>
+        <div style="color:rgba(245,240,232,0.4);font-size:11px;margin-left:12px;">after reversing first 2</div>
+      </div>
+      <div style="color:rgba(245,240,232,0.5);font-size:11px;margin-top:8px;">
+        prev=nil, curr=1<br>
+        next = curr.next  <span class="comment">// save next</span><br>
+        curr.next = prev  <span class="comment">// reverse link</span><br>
+        prev = curr       <span class="comment">// move prev</span><br>
+        curr = next       <span class="comment">// move curr</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <h3>Dummy Node Trick</h3>
+    <p style="font-size:12px;">Create a dummy node before the head. Eliminates edge cases for head deletion/insertion. Return dummy.next at the end.</p>
+    <div class="diagram">
+      <div class="node-row">
+        <div class="nd gold">dummy</div><div class="arr">→</div>
+        <div class="nd">1</div><div class="arr">→</div>
+        <div class="nd">2</div><div class="arr">→</div>
+        <div class="nd">3</div>
+      </div>
+      <div style="color:rgba(245,240,232,0.5);font-size:11px;margin-top:8px;">
+        Deleting head (1)? Just do dummy.next = dummy.next.next. No special case!
+      </div>
+    </div>
+  </div>
+
+  <h2>Code: Reverse Linked List</h2>
+  <div class="code-tabs">
+    <div class="tab-bar">
+      <div class="tab-btn active" onclick="switchTab(this,'rl')">Python</div>
+      <div class="tab-btn" onclick="switchTab(this,'rl-go')">Go</div>
+      <div class="tab-btn" onclick="switchTab(this,'rl-ts')">TypeScript</div>
+    </div>
+    <div id="rl" class="code-content active"><pre><span class="kw">def</span> <span class="fn">reverseList</span>(head):
+    prev = <span class="kw">None</span>
+    curr = head
+    <span class="kw">while</span> curr:
+        nxt = curr.next   <span class="cm"># save</span>
+        curr.next = prev  <span class="cm"># reverse</span>
+        prev = curr       <span class="cm"># advance prev</span>
+        curr = nxt        <span class="cm"># advance curr</span>
+    <span class="kw">return</span> prev           <span class="cm"># new head</span></pre></div>
+    <div id="rl-go" class="code-content"><pre><span class="kw">func</span> <span class="fn">reverseList</span>(head *ListNode) *ListNode {
+    <span class="kw">var</span> prev *ListNode
+    curr := head
+    <span class="kw">for</span> curr != <span class="kw">nil</span> {
+        nxt := curr.Next
+        curr.Next = prev
+        prev = curr
+        curr = nxt
+    }
+    <span class="kw">return</span> prev
+}</pre></div>
+    <div id="rl-ts" class="code-content"><pre><span class="kw">function</span> <span class="fn">reverseList</span>(head: ListNode | <span class="kw">null</span>): ListNode | <span class="kw">null</span> {
+    <span class="kw">let</span> prev: ListNode | <span class="kw">null</span> = <span class="kw">null</span>;
+    <span class="kw">let</span> curr = head;
+    <span class="kw">while</span> (curr) {
+        <span class="kw">const</span> nxt = curr.next;
+        curr.next = prev;
+        prev = curr;
+        curr = nxt;
+    }
+    <span class="kw">return</span> prev;
+}</pre></div>
+  </div>
+</div>
+
+<!-- ═══════ TREES & GRAPHS ═══════ -->
+<div class="section" id="trees">
+  <h1>TREES & GRAPHS</h1>
+  <p class="tagline">Recursive structure meets systematic traversal.</p>
+
+  <h2>Binary Tree Anatomy</h2>
+  <div class="diagram">
+    <div class="d-label">Binary Tree — every node has ≤ 2 children</div>
+    <div style="text-align:center;line-height:2.2;font-family:'IBM Plex Mono',monospace;font-size:13px;">
+      <div><div class="nd" style="display:inline-flex;">10</div></div>
+      <div>
+        <span style="color:rgba(245,240,232,0.3);">┌──────┘└──────┐</span>
+      </div>
+      <div style="display:flex;justify-content:center;gap:80px;">
+        <div class="nd green">5</div>
+        <div class="nd green">15</div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:32px;margin-top:6px;">
+        <div class="nd gold">3</div>
+        <div class="nd gold">7</div>
+        <span style="width:32px"></span>
+        <div class="nd gold">12</div>
+        <div class="nd gold">20</div>
+      </div>
+    </div>
+    <div style="margin-top:16px;font-size:11px;color:rgba(245,240,232,0.6);">
+      Root=10, Height=2, BST property: left &lt; node &lt; right
+    </div>
+  </div>
+
+  <h2>The 3 DFS Traversals</h2>
+  <div class="grid3">
+    <div class="card card-red">
+      <h3>Preorder</h3>
+      <p style="font-size:11px;"><strong>Root → Left → Right</strong><br>Output: 10, 5, 3, 7, 15, 12, 20<br>Use: copy tree, serialize</p>
+    </div>
+    <div class="card card-gold">
+      <h3>Inorder</h3>
+      <p style="font-size:11px;"><strong>Left → Root → Right</strong><br>Output: 3, 5, 7, 10, 12, 15, 20<br>Use: BST gives sorted order!</p>
+    </div>
+    <div class="card card-green">
+      <h3>Postorder</h3>
+      <p style="font-size:11px;"><strong>Left → Right → Root</strong><br>Output: 3, 7, 5, 12, 20, 15, 10<br>Use: delete tree, calc height</p>
+    </div>
+  </div>
+
+  <div class="card card-blue">
+    <h3>BFS (Level Order) — use a Queue</h3>
+    <p style="font-size:12px;">Process nodes level by level. Enqueue root, then process and enqueue children. Perfect for shortest path in unweighted graphs.</p>
+    <div class="diagram">
+      <div class="d-label">Queue state during BFS on tree above</div>
+      <div class="node-row"><div class="nd red">[10]</div><div class="arr">→ process 10, enqueue 5,15 →</div><div class="nd gold">[5,15]</div></div>
+      <div class="node-row"><div class="nd gold">[5,15]</div><div class="arr">→ process 5, enqueue 3,7 →</div><div class="nd green">[15,3,7]</div></div>
+    </div>
+  </div>
+
+  <h2>Recursive Tree Thinking</h2>
+  <div class="callout callout-red">
+    <strong>🧠 The Tree Mantra:</strong> Define what your function returns for a SINGLE node. Trust that recursion handles the rest. Always think: "What do I return to my parent?"
+  </div>
+
+  <div class="card card-gold">
+    <h3>Template: Max Depth</h3>
+    <p style="font-size:12px;">At each node: max depth = 1 + max(left_depth, right_depth). Base case: null node = 0.</p>
+  </div>
+
+  <h2>Graph Fundamentals</h2>
+  <div class="diagram">
+    <div class="d-label">Undirected Graph — adjacency list representation</div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+      <div>
+        <div style="color:rgba(245,240,232,0.5);font-size:11px;margin-bottom:8px;">Visual:</div>
+        <div style="font-size:13px;line-height:2;">
+          <span style="color:#7ef5a0;">A</span> — <span style="color:#f5c26b;">B</span> — <span style="color:#89bff5;">C</span><br>
+          <span style="color:#7ef5a0;">|</span> &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span style="color:#89bff5;">|</span><br>
+          <span style="color:#7ef5a0;">D</span> ——————— <span style="color:#89bff5;">C</span>
+        </div>
+      </div>
+      <div>
+        <div style="color:rgba(245,240,232,0.5);font-size:11px;margin-bottom:8px;">Adj List:</div>
+        <div style="font-size:11px;line-height:1.9;">
+          <span class="nd green" style="display:inline;">A</span>: [B, D]<br>
+          <span class="nd gold" style="display:inline;">B</span>: [A, C]<br>
+          <span class="nd blue" style="display:inline;">C</span>: [B, D]<br>
+          D: [A, C]
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid2">
+    <div class="card card-red">
+      <h3>DFS on Graph</h3>
+      <p style="font-size:11px;">Use recursion or stack. Track visited set to avoid infinite loops. Goes deep before wide. Good for: path existence, cycle detection, connected components.</p>
+    </div>
+    <div class="card card-gold">
+      <h3>BFS on Graph</h3>
+      <p style="font-size:11px;">Use queue. Level-by-level. Always finds shortest path in unweighted graph. Good for: shortest path, distance, level order.</p>
+    </div>
+  </div>
+
+  <h2>Code: BFS + DFS Templates</h2>
+  <div class="code-tabs">
+    <div class="tab-bar">
+      <div class="tab-btn active" onclick="switchTab(this,'g')">Python</div>
+      <div class="tab-btn" onclick="switchTab(this,'g-go')">Go</div>
+    </div>
+    <div id="g" class="code-content active"><pre><span class="kw">from</span> collections <span class="kw">import</span> deque
+
+<span class="cm"># BFS — shortest path</span>
+<span class="kw">def</span> <span class="fn">bfs</span>(graph, start):
+    visited = {start}
+    queue = deque([start])
+    <span class="kw">while</span> queue:
+        node = queue.popleft()
+        <span class="kw">for</span> neighbor <span class="kw">in</span> graph[node]:
+            <span class="kw">if</span> neighbor <span class="kw">not in</span> visited:
+                visited.add(neighbor)
+                queue.append(neighbor)
+
+<span class="cm"># DFS — recursive</span>
+<span class="kw">def</span> <span class="fn">dfs</span>(graph, node, visited=<span class="kw">None</span>):
+    <span class="kw">if</span> visited <span class="kw">is None</span>: visited = <span class="kw">set</span>()
+    visited.add(node)
+    <span class="kw">for</span> neighbor <span class="kw">in</span> graph[node]:
+        <span class="kw">if</span> neighbor <span class="kw">not in</span> visited:
+            <span class="fn">dfs</span>(graph, neighbor, visited)</pre></div>
+    <div id="g-go" class="code-content"><pre><span class="cm">// BFS in Go</span>
+<span class="kw">func</span> <span class="fn">bfs</span>(graph <span class="kw">map</span>[<span class="tp">int</span>][]<span class="tp">int</span>, start <span class="tp">int</span>) {
+    visited := <span class="kw">map</span>[<span class="tp">int</span>]<span class="tp">bool</span>{start: <span class="kw">true</span>}
+    queue := []<span class="tp">int</span>{start}
+    <span class="kw">for</span> <span class="kw">len</span>(queue) > <span class="nm">0</span> {
+        node := queue[<span class="nm">0</span>]
+        queue = queue[<span class="nm">1</span>:]
+        <span class="kw">for</span> _, neighbor := <span class="kw">range</span> graph[node] {
+            <span class="kw">if</span> !visited[neighbor] {
+                visited[neighbor] = <span class="kw">true</span>
+                queue = append(queue, neighbor)
+            }
+        }
+    }
+}</pre></div>
+  </div>
+
+  <h2>Must-Know Graph Algorithms</h2>
+  <table class="ctable">
+    <tr><th>Algorithm</th><th>Use Case</th><th>Complexity</th></tr>
+    <tr><td>BFS</td><td>Shortest path (unweighted)</td><td class="o-n">O(V + E)</td></tr>
+    <tr><td>DFS</td><td>Connected components, cycle detection</td><td class="o-n">O(V + E)</td></tr>
+    <tr><td>Dijkstra</td><td>Shortest path (weighted, non-negative)</td><td class="o-nlogn">O((V+E) log V)</td></tr>
+    <tr><td>Union-Find</td><td>Connected components, spanning tree</td><td class="o-1">O(α(n)) ≈ O(1)</td></tr>
+    <tr><td>Topological Sort</td><td>Task scheduling, dependency resolution</td><td class="o-n">O(V + E)</td></tr>
+  </table>
+</div>
+
+<!-- ═══════ DYNAMIC PROGRAMMING ═══════ -->
+<div class="section" id="dp">
+  <h1>DYNAMIC PROGRAMMING</h1>
+  <p class="tagline">The hardest pattern. The most rewarding to master.</p>
+
+  <p>DP = recursion + memoization. It solves problems where the answer to the big problem can be built from answers to smaller subproblems, and those subproblems repeat (overlapping subproblems).</p>
+
+  <div class="callout callout-red">
+    <strong>🧠 DP in One Sentence:</strong> "I've solved this subproblem before — let me look up the answer instead of recomputing."
+  </div>
+
+  <h2>Is it DP? Ask these:</h2>
+  <div class="steps">
+    <div class="step"><div class="step-body"><strong>Can the problem be broken into subproblems?</strong> e.g., "max profit for first k days" builds into "max profit for all days."</div></div>
+    <div class="step"><div class="step-body"><strong>Do subproblems repeat?</strong> If you draw the recursion tree, do you see the same call multiple times? (Yes → DP.)</div></div>
+    <div class="step"><div class="step-body"><strong>Does the order of choices matter, or just what you choose?</strong> If just what → DP. If order matters → might need backtracking.</div></div>
+  </div>
+
+  <h2>DP Approaches</h2>
+  <div class="grid2">
+    <div class="card card-red">
+      <h3>Top-Down (Memoization)</h3>
+      <p style="font-size:12px;">Write the recursive solution first. Add a memo dictionary. Before computing, check memo. After computing, store in memo.</p>
+      <p style="font-size:11px;color:var(--muted);">Easier to write. More natural. May have stack overflow on huge inputs.</p>
+    </div>
+    <div class="card card-gold">
+      <h3>Bottom-Up (Tabulation)</h3>
+      <p style="font-size:12px;">Build a dp[] array from base cases up. Fill in order so each cell uses already-computed cells. No recursion.</p>
+      <p style="font-size:11px;color:var(--muted);">Faster in practice. No stack risk. Harder to derive initially.</p>
+    </div>
+  </div>
+
+  <h2>Classic: Fibonacci as DP Gateway</h2>
+  <div class="diagram">
+    <div class="d-label">Naive recursion — exponential! 2^n calls</div>
+    <div style="font-size:12px;line-height:2;color:rgba(245,240,232,0.8);">
+      fib(5)<br>
+      &nbsp;&nbsp;├─ fib(4)<br>
+      &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;├─ fib(3) ← computed TWICE!<br>
+      &nbsp;&nbsp;│&nbsp;&nbsp;&nbsp;└─ fib(2)<br>
+      &nbsp;&nbsp;└─ fib(3) ← computed AGAIN!<br>
+    </div>
+    <div class="d-label" style="margin-top:16px;">With memoization — O(n) calls</div>
+    <div class="node-row">
+      <div class="nd green">fib(1)=1</div><div class="arr">→</div>
+      <div class="nd green">fib(2)=1</div><div class="arr">→</div>
+      <div class="nd green">fib(3)=2</div><div class="arr">→</div>
+      <div class="nd green">fib(4)=3</div><div class="arr">→</div>
+      <div class="nd gold">fib(5)=5</div>
+    </div>
+    <div style="color:rgba(245,240,232,0.5);font-size:11px;margin-top:8px;">Bottom-up: each subproblem solved exactly once. memo[i] = memo[i-1] + memo[i-2]</div>
+  </div>
+
+  <h2>Classic DP Problems — The Core 5</h2>
+
+  <div class="card card-red">
+    <h3>1. Climbing Stairs (0/1 DP)</h3>
+    <p style="font-size:12px;">n stairs, can climb 1 or 2 at a time. How many ways?</p>
+    <div class="diagram">
+      <div class="node-row">
+        <div class="nd green">dp[0]=1</div><div class="arr">→</div>
+        <div class="nd green">dp[1]=1</div><div class="arr">→</div>
+        <div class="nd gold">dp[2]=2</div><div class="arr">→</div>
+        <div class="nd gold">dp[3]=3</div><div class="arr">→</div>
+        <div class="nd red">dp[4]=5</div>
+      </div>
+      <div style="color:rgba(245,240,232,0.5);font-size:11px;margin-top:8px;">dp[i] = dp[i-1] + dp[i-2]. It's Fibonacci!</div>
+    </div>
+  </div>
+
+  <div class="card card-gold">
+    <h3>2. 0/1 Knapsack</h3>
+    <p style="font-size:12px;">n items with weights and values. Bag capacity W. Maximize value without exceeding capacity. Each item: take or skip.</p>
+    <div class="diagram">
+      <div class="d-label">2D DP table — dp[i][w] = max value using first i items with capacity w</div>
+      <div style="font-size:11px;color:rgba(245,240,232,0.7);">
+        dp[i][w] = max(dp[i-1][w],                   ← skip item i<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;dp[i-1][w - weight[i]] + value[i])  ← take item i (if fits)
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-green">
+    <h3>3. Longest Common Subsequence (LCS)</h3>
+    <p style="font-size:12px;">Given two strings, find length of longest subsequence present in both.</p>
+    <div class="diagram">
+      <div class="d-label">"abcde" vs "ace" → LCS = 3 ("ace")</div>
+      <div style="font-size:11px;color:rgba(245,240,232,0.7);">
+        if s1[i] == s2[j]: dp[i][j] = dp[i-1][j-1] + 1<br>
+        else: dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-blue">
+    <h3>4. Coin Change (Unbounded Knapsack)</h3>
+    <p style="font-size:12px;">Given coins and amount, find minimum coins to make amount.</p>
+    <div class="diagram">
+      <div class="d-label">coins=[1,5,11], amount=15</div>
+      <div class="node-row">
+        <div class="nd green">dp[0]=0</div><div class="nd">dp[1]=1</div><div class="nd">dp[5]=1</div><div class="nd gold">dp[10]=2</div><div class="nd red">dp[15]=3</div>
+      </div>
+      <div style="color:rgba(245,240,232,0.5);font-size:11px;margin-top:8px;">
+        dp[i] = min(dp[i-c] + 1) for each coin c ≤ i
+      </div>
+    </div>
+  </div>
+
+  <div class="card card-red">
+    <h3>5. Longest Increasing Subsequence (LIS)</h3>
+    <p style="font-size:12px;">Find length of longest strictly increasing subsequence in array.</p>
+    <div class="diagram">
+      <div class="d-label">[10, 9, 2, 5, 3, 7, 101, 18] → LIS = 4 ([2,3,7,101])</div>
+      <div style="color:rgba(245,240,232,0.5);font-size:11px;">
+        dp[i] = 1 + max(dp[j]) for all j &lt; i where arr[j] &lt; arr[i]
+      </div>
+    </div>
+  </div>
+
+  <h2>DP Cheat Sheet</h2>
+  <table class="ctable">
+    <tr><th>Problem Type</th><th>Pattern</th><th>State Definition</th></tr>
+    <tr><td>Count paths/ways</td><td>dp[i] = sum of previous states</td><td>dp[i] = ways to reach i</td></tr>
+    <tr><td>Min/Max value</td><td>dp[i] = min/max of choices</td><td>dp[i] = best result at i</td></tr>
+    <tr><td>String matching</td><td>2D dp[i][j]</td><td>dp[i][j] = result for s1[0..i], s2[0..j]</td></tr>
+    <tr><td>Interval DP</td><td>dp[i][j] = result for range [i,j]</td><td>Merge intervals inward</td></tr>
+    <tr><td>State machine</td><td>Multiple dp arrays (e.g., hold/no-hold)</td><td>dp_hold[i], dp_cash[i]</td></tr>
+  </table>
+</div>
+
+<!-- ═══════ PATTERNS ═══════ -->
+<div class="section" id="patterns">
+  <h1>PROBLEM PATTERNS</h1>
+  <p class="tagline">The meta-game. See through any problem's disguise.</p>
+
+  <h2>Binary Search — Beyond Sorted Arrays</h2>
+  <p>Binary search isn't just "find value in sorted array." It works on any <strong>monotonic function</strong> — anything where left half is one answer and right half is another.</p>
+
+  <div class="diagram">
+    <div class="d-label">Template — Binary search on answer space</div>
+    <div style="font-size:12px;color:rgba(245,240,232,0.8);line-height:1.9;">
+      lo, hi = min_possible, max_possible<br>
+      <span class="kw">while</span> lo &lt; hi:<br>
+      &nbsp;&nbsp;mid = (lo + hi) // 2<br>
+      &nbsp;&nbsp;<span class="kw">if</span> feasible(mid):   <span class="comment"># can we achieve with mid?</span><br>
+      &nbsp;&nbsp;&nbsp;&nbsp;hi = mid<br>
+      &nbsp;&nbsp;<span class="kw">else</span>:<br>
+      &nbsp;&nbsp;&nbsp;&nbsp;lo = mid + 1<br>
+      <span class="kw">return</span> lo
+    </div>
+  </div>
+
+  <div class="callout callout-gold">
+    <strong>Binary Search Signal Words:</strong> "minimum maximum", "maximum minimum", "at least K", "find the smallest X such that..." — these scream binary search on answer.
+  </div>
+
+  <hr>
+
+  <h2>Backtracking Template</h2>
+  <p>For generating all combinations/permutations/subsets. Build choice by choice, undo when path fails.</p>
+  <div class="diagram">
+    <div class="d-label">Decision tree — subsets of [1,2,3]</div>
+    <div style="font-size:12px;line-height:2;color:rgba(245,240,232,0.8);">
+      []<br>
+      ├── [1]<br>
+      │&nbsp;&nbsp;&nbsp;├── [1,2] → [1,2,3] ✓<br>
+      │&nbsp;&nbsp;&nbsp;└── [1,3] ✓<br>
+      ├── [2] → [2,3] ✓<br>
+      └── [3] ✓
+    </div>
+    <div style="margin-top:12px;font-size:11px;color:rgba(245,240,232,0.6);">
+      At each step: choose an element (from start_index onward), recurse, unchoose (backtrack).
+    </div>
+  </div>
+  <pre style="margin:12px 0;"><span class="kw">def</span> <span class="fn">backtrack</span>(start, current, result):
+    result.append(list(current))  <span class="cm"># record current state</span>
+    <span class="kw">for</span> i <span class="kw">in</span> range(start, len(nums)):
+        current.append(nums[i])    <span class="cm"># choose</span>
+        <span class="fn">backtrack</span>(i+<span class="nm">1</span>, current, result) <span class="cm"># explore</span>
+        current.pop()              <span class="cm"># unchoose (backtrack)</span></pre>
+
+  <hr>
+
+  <h2>Heap / Priority Queue — Top K Problems</h2>
+  <div class="diagram">
+    <div class="d-label">Min-heap — always gives smallest element in O(1)</div>
+    <div style="text-align:center;line-height:2.2;font-size:13px;">
+      <div><div class="nd red" style="display:inline-flex;">1 (min)</div></div>
+      <div style="display:flex;justify-content:center;gap:60px;margin-top:4px;">
+        <div class="nd gold">3</div>
+        <div class="nd gold">5</div>
+      </div>
+      <div style="display:flex;justify-content:center;gap:16px;margin-top:6px;">
+        <div class="nd">7</div><div class="nd">9</div><div class="nd">6</div><div class="nd">8</div>
+      </div>
+    </div>
+    <div style="color:rgba(245,240,232,0.5);font-size:11px;margin-top:12px;">
+      Push: O(log n). Pop min: O(log n). Peek min: O(1).<br>
+      For Top-K Largest: use min-heap of size K. If new element &gt; heap[0], pop and push.
+    </div>
+  </div>
+
+  <div class="tag-problems" style="margin:12px 0;">
+    <span class="badge b-green">Kth Largest Element</span>
+    <span class="badge b-gold">Top K Frequent Elements</span>
+    <span class="badge b-gold">Find Median from Data Stream</span>
+    <span class="badge b-red">Merge K Sorted Lists</span>
+    <span class="badge b-red">Task Scheduler</span>
+  </div>
+
+  <hr>
+
+  <h2>Monotonic Stack</h2>
+  <p>A stack that maintains elements in sorted order (ascending or descending). Pop elements that violate the order when a new element arrives.</p>
+  <div class="diagram">
+    <div class="d-label">Next Greater Element — [2, 1, 2, 4, 3] → [4, 2, 4, -1, -1]</div>
+    <div style="font-size:11px;color:rgba(245,240,232,0.7);line-height:2;">
+      Process 2: stack=[2]<br>
+      Process 1: 1&lt;2 → stack=[2,1]<br>
+      Process 2: 2≥1 → pop 1, ans[1]=2. 2≥2 → pop 2, ans[0]=2. stack=[2]<br>
+      Process 4: 4≥2 → pop 2, ans[2]=4. stack=[4]<br>
+      Process 3: 3&lt;4 → stack=[4,3]. End → remaining get -1.
+    </div>
+  </div>
+</div>
+
+<!-- ═══════ MINDSET ═══════ -->
+<div class="section" id="mindset">
+  <h1>PROBLEM SOLVING MINDSET</h1>
+  <p class="tagline">The framework that turns panic into pattern recognition.</p>
+
+  <h2>The 5-Minute Framework (Every Problem)</h2>
+  <div class="steps">
+    <div class="step">
+      <div class="step-body">
+        <strong>Read & Restate (1 min)</strong> — Read twice. Restate in your own words. What are the inputs? What are the outputs? What constraints? Underline the key words.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-body">
+        <strong>Work an example (1 min)</strong> — Write out a small example by hand. Don't skip this. Edge cases: empty array, single element, all same, negatives, max values.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-body">
+        <strong>Identify the pattern (1 min)</strong> — What does this look like? Subarray → sliding window? Sorted array → binary search? Find all → backtracking? Optimize subproblems → DP?
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-body">
+        <strong>Brute force first, then optimize (1 min)</strong> — State the O(n²) or O(2ⁿ) solution. Then ask: "What repeated work am I doing?" That's what to eliminate.
+      </div>
+    </div>
+    <div class="step">
+      <div class="step-body">
+        <strong>Code, test, refine (remaining time)</strong> — Write clean code. Test against your example. Check edge cases. State time/space complexity confidently.
+      </div>
+    </div>
+  </div>
+
+  <h2>Pattern Recognition Cheat Sheet</h2>
+  <div class="cheat-box">
+    <div class="cheat-title">🔍 PATTERN SIGNALS</div>
+    <div class="cheat-row"><div class="cheat-key">Input is sorted</div><div class="cheat-val">Binary Search or Two Pointers</div></div>
+    <div class="cheat-row"><div class="cheat-key">Find all subsets/permutations</div><div class="cheat-val">Backtracking</div></div>
+    <div class="cheat-row"><div class="cheat-key">Tree / Graph traversal</div><div class="cheat-val">DFS (recursive) or BFS (queue)</div></div>
+    <div class="cheat-row"><div class="cheat-key">Shortest path</div><div class="cheat-val">BFS (unweighted) / Dijkstra (weighted)</div></div>
+    <div class="cheat-row"><div class="cheat-key">Top K / Kth largest/smallest</div><div class="cheat-val">Heap (priority queue)</div></div>
+    <div class="cheat-row"><div class="cheat-key">Optimize over subproblems</div><div class="cheat-val">Dynamic Programming</div></div>
+    <div class="cheat-row"><div class="cheat-key">Subarray / substring problem</div><div class="cheat-val">Sliding Window or Prefix Sum</div></div>
+    <div class="cheat-row"><div class="cheat-key">Linked list cycle / middle</div><div class="cheat-val">Fast & Slow Pointers</div></div>
+    <div class="cheat-row"><div class="cheat-key">Matching parentheses / "last in first out"</div><div class="cheat-val">Stack</div></div>
+    <div class="cheat-row"><div class="cheat-key">Search word in grid / string</div><div class="cheat-val">DFS backtracking or Trie</div></div>
+    <div class="cheat-row"><div class="cheat-key">Overlapping intervals</div><div class="cheat-val">Sort by start, merge/scan</div></div>
+    <div class="cheat-row"><div class="cheat-key">Count frequency / duplicates</div><div class="cheat-val">HashMap or HashSet</div></div>
+  </div>
+
+  <h2>Common Mistakes to Kill</h2>
+  <div class="grid2">
+    <div class="card card-red">
+      <h3>❌ Off-by-one errors</h3>
+      <p style="font-size:12px;">Always double-check loop bounds. Is it <code>i &lt; n</code> or <code>i &lt;= n</code>? Is your window size <code>right - left</code> or <code>right - left + 1</code>?</p>
+    </div>
+    <div class="card card-red">
+      <h3>❌ Not handling edge cases</h3>
+      <p style="font-size:12px;">Empty input, single element, all duplicates, negative numbers, integer overflow. Test these before submission.</p>
+    </div>
+    <div class="card card-gold">
+      <h3>⚠️ Integer overflow</h3>
+      <p style="font-size:12px;">In Go/C#/TS, int32 max is ~2.1B. Sum of large arrays? Use int64/long. Python ints are arbitrary precision — no issue there.</p>
+    </div>
+    <div class="card card-gold">
+      <h3>⚠️ Modifying input while iterating</h3>
+      <p style="font-size:12px;">Don't remove from a list while looping over it. Use a copy or index-based approach.</p>
+    </div>
+  </div>
+
+  <h2>The Practice Ladder</h2>
+  <table class="ctable">
+    <tr><th>Phase</th><th>Focus</th><th>Weekly Goal</th></tr>
+    <tr><td>Week 1–2</td><td>Arrays, Strings, HashMap, Two Pointers</td><td>10 Easy problems</td></tr>
+    <tr><td>Week 3–4</td><td>Sliding Window, Binary Search, Stack</td><td>10 Easy + 5 Medium</td></tr>
+    <tr><td>Week 5–6</td><td>Trees (DFS/BFS), Linked Lists</td><td>5 Easy + 10 Medium</td></tr>
+    <tr><td>Week 7–8</td><td>Graphs, Backtracking, Heap</td><td>15 Medium</td></tr>
+    <tr><td>Week 9–12</td><td>DP fundamentals (1D → 2D)</td><td>10 Medium + 5 Hard</td></tr>
+    <tr><td>Month 4+</td><td>Advanced DP, Trie, Union-Find, Segment Tree</td><td>5 Medium + 10 Hard</td></tr>
+  </table>
+
+  <div class="callout callout-green">
+    <strong>🏆 The GOD Path:</strong> 150 well-understood problems beats 500 half-understood ones. After each problem, study the optimal solution even if yours works. Ask: "What pattern did this use? Would I recognize it next time?" Write it down.
+  </div>
+
+  <h2>LeetCode Lists to Follow (in order)</h2>
+  <div class="cheat-box">
+    <div class="cheat-title">📋 CURATED STARTER LISTS</div>
+    <div class="cheat-row"><div class="cheat-key">Blind 75</div><div class="cheat-val">Gold standard. All patterns. Do this first.</div></div>
+    <div class="cheat-row"><div class="cheat-key">NeetCode 150</div><div class="cheat-val">Blind 75 expanded. Excellent free video solutions.</div></div>
+    <div class="cheat-row"><div class="cheat-key">Grind 169</div><div class="cheat-val">Meta/Google focused, sorted by frequency.</div></div>
+    <div class="cheat-row"><div class="cheat-key">LeetCode Top Interview 150</div><div class="cheat-val">Official list for FAANG prep.</div></div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+  const map = ['overview','complexity','arrays','linked','trees','dp','patterns','mindset'];
+  document.querySelectorAll('nav a')[map.indexOf(id)].classList.add('active');
+  window.scrollTo(0,0);
+}
+
+document.querySelectorAll('nav a').forEach((a, i) => {
+  const map = ['overview','complexity','arrays','linked','trees','dp','patterns','mindset'];
+  a.onclick = e => { e.preventDefault(); show(map[i]); };
+});
+
+function switchTab(btn, id) {
+  const parent = btn.closest('.code-tabs');
+  parent.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  parent.querySelectorAll('.code-content').forEach(c => c.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(id).classList.add('active');
+}
+</script>
+</body>
+</html>
